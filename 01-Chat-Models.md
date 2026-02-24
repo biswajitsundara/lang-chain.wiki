@@ -10,3 +10,4 @@ In LangChain, a Chat Model is a specific type of language model designed for con
 
 Refer to the section to see available chat models for different LLMs - https://docs.langchain.com/oss/python/integrations/chat
 <br>Here we will use `ChatCohere` as we want to interact with cohere model.
+<br>click on the model to get more details - https://docs.langchain.com/oss/python/integrations/chat/cohere
