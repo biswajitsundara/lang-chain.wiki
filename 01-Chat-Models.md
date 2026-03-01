@@ -54,3 +54,27 @@ messages = [
 result = model.invoke(messages)
 print(f"Answer from AI: {result.content}")
 ```
+
+III. AI Message
+* You don't usually write an AIMessage manually if you are just asking a single question. You use it when you want to provide examples (Few-Shot Prompting) or continue a conversation.
+* The best way to use AIMessage in your specific "Manager Assistant" code is to show the AI exactly how you want it to behave by providing a past example before asking the real question.
+
+```python
+
+messages = [
+    # 1. THE RULES
+   SystemMessage(content="You are a manager assistant to approve or reject leaves. You will be given a leave request and you need to approve or reject it based on the following rules: 1. If the leave request is for more than 3 days, reject it. 2. If the leave request is for less than or equal to 3 days, approve it."),
+
+    # 2. THE EXAMPLE (Human + AI)
+    HumanMessage(content="I want 2 days off for a wedding."),
+    AIMessage(content="Approved. This request is for 2 days, which is within the 3-day limit."),
+
+    # 3. THE ACTUAL REQUEST
+    HumanMessage(content="Can I take leave from 1st Jan to 5th Jan?")
+]
+```
+* Contextual Memory: By adding that AIMessage, you are telling the AI: "Look at how you answered last time. Keep that same tone and logic for the next question."
+
+* Formatting Guide: It shows the AI the exact format you want (e.g., stating the reason before the verdict).
+
+* Consistency: It prevents the AI from "hallucinating" or being too wordy, as it will try to match the style of the previous AIMessage.
