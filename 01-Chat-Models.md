@@ -13,7 +13,7 @@ Refer to the section to see available chat models for different LLMs - https://d
 <br>click on the model to get more details - https://docs.langchain.com/oss/python/integrations/chat/cohere
 
 
-## 1. Conversation
+## 1. Basic Conversation
 
 ### I. The "Message" Structure
 LangChain uses specific "message roles" to help the AI understand its instructions versus the user's input
@@ -125,3 +125,9 @@ while True:
 print("Conversation ended.")
 print(chat_history)
 ```
+
+## 3. Saved Chat History
+Expand on the below
+- Save the chat history to firebase and try
+- Memory management technique e.g ConversationBufferMemory keeps everything, while ConversationSummaryMemory summarizes old parts of the chat to save space.
+- Windowing (keeping only the last "k" messages) or Summarization
