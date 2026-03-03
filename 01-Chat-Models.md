@@ -78,3 +78,50 @@ messages = [
 * Formatting Guide: It shows the AI the exact format you want (e.g., stating the reason before the verdict).
 
 * Consistency: It prevents the AI from "hallucinating" or being too wordy, as it will try to match the style of the previous AIMessage.
+
+
+## 2. Real time conversation (With history)
+In real time when we do a conversation, we remember the context and based on that respond. 
+- By default LLMs are stateless means they don't "remember" past prompts. 
+- A `chat history` array mimics human memory by storing the transcript.
+- With every new query, the entire array is re-sent to the LLM. This provides the necessary context for the model to understand the current intent. This is called contextual injection.
+- This allows the LLM to resolve "pronouns" (e.g., knowing "his" refers to the President mentioned in the previous turn). This is called reference resolution.
+- So if our first question is who is President of USA? and then next question is tell me his age?
+- It will respond to the second question properly as LLM has the context from the first question.
+- **Message Roles**: The array isn't just text; it’s categorized into roles (usually SystemMessage, HumanMessage, and AIMessage). This tells the LLM who said what.
+- **Token Limit**: As the array grows, it consumes more tokens. If it gets too long, it will hit the LLM's "context window" limit and cause an error or forget the beginning of the chat.
+- **Pruning & Summarization**: In advanced setups, we don't pass the entire history forever. We use strategies like Windowing (keeping only the last $k$ messages) or Summarization to keep the history concise.
+```console
+//Basic flow
+User asks Question A -> Store in Array -> LLM Answers A -> User asks Question B -> Send [A + Answer A + B] -> LLM Answers B.
+```
+
+```python
+from dotenv import load_dotenv
+from langchain_cohere import ChatCohere
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+
+load_dotenv()
+model = ChatCohere(model="command-r-plus-08-2024")
+
+chat_history = []
+
+system_message = SystemMessage(content="You are a helpful assistant. Please explain the answer in 100 words or less.")
+chat_history.append(system_message)
+
+while True:
+    query = input("Enter your query (or 'exit' to quit): ")
+    if query.lower() == 'exit':
+        break   
+    human_message = HumanMessage(content=query)
+    chat_history.append(human_message)
+
+    result = model.invoke(chat_history)
+    response = result.content
+    chat_history.append(AIMessage(content=response))
+
+    print(f"AI: {response}")
+
+print("Conversation ended.")
+print(chat_history)
+```
