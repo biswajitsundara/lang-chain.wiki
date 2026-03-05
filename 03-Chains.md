@@ -34,7 +34,7 @@ chain = prompt | model | StrOutputParser()
 
 
 # Run the Chain
-response = chain.invoke(topic="programming")
+response = chain.invoke({"topic": "programming"})
 
 print(response)
 ```
