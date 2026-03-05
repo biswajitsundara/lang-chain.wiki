@@ -79,3 +79,18 @@ response = chain.invoke({"topic": "programming"})
 
 print(response)
 ```
+
+## 3. LangChain Expression Language (LCEL)
+LCEL lets you describe the flow of data between components in a simple expression style.
+* LCEL is a syntax for composing and connecting runnables to build chains.
+* It allows you to combine prompts, LLMs, tools, and parsers in a pipeline.
+* Uses operators like | to pass output of one step to the next.
+* Makes chain creation declarative, readable, and modular.
+* Built on top of the Runnable interface.
+* LCEL = a concise way to build LangChain pipelines by composing runnables.
+
+```python
+chain = prompt | llm | parser
+
+# Input → PromptTemplate → LLM → OutputParser → Result
+```
