@@ -18,3 +18,15 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 * For windows the installation directory will be at `C:\Users\<user>\.local\bin`
 * Add this to `PATH` if not already
 * Check the version `uv --version`
+
+### 2. Create the project
+* Create a new project `uv init lang-chain-demo`
+* It will create the folder lang chain demo
+* It will scafhold the project with gitignore, main.py, readme etc
+* Add dependencies by `uv add openai`
+* Run the script by `uv run main.py`
+
+### 3. Install packages
+```console
+uv add langchain langchain-core langgraph langchain-cohere
+```
