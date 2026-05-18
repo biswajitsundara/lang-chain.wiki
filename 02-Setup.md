@@ -28,5 +28,5 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 ### 3. Install packages
 ```console
-uv add langchain langchain-core langgraph langchain-cohere
+uv add langchain langchain-core langgraph langchain-cohere python-dotenv
 ```
